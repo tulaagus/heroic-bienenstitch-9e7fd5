@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Outfit', sans-serif;
+}
+
+:root {
+  /* Soft pink / warm aesthetic */
+  --background: 340 30% 98%;
+  --foreground: 330 20% 20%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 330 20% 20%;
+  --card-border: 330 20% 92%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 330 20% 20%;
+  --popover-border: 330 20% 92%;
+
+  --primary: 335 70% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 340 40% 94%;
+  --secondary-foreground: 335 60% 40%;
+
+  --muted: 340 20% 96%;
+  --muted-foreground: 330 10% 50%;
+
+  --accent: 335 50% 92%;
+  --accent-foreground: 335 70% 40%;
+
+  --destructive: 0 70% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 330 20% 92%;
+  --input: 330 20% 92%;
+  --ring: 335 70% 60%;
+
+  --radius: 1rem;
+
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 330 20% 30%;
+  --sidebar-primary: 335 70% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 340 40% 94%;
+  --sidebar-accent-foreground: 335 60% 40%;
+  --sidebar-border: 330 20% 92%;
+  --sidebar-ring: 335 70% 60%;
+}
+
+.dark {
+  --background: 330 20% 10%;
+  --foreground: 330 10% 90%;
+  
+  --card: 330 20% 14%;
+  --card-foreground: 330 10% 90%;
+  --card-border: 330 20% 20%;
+
+  --popover: 330 20% 14%;
+  --popover-foreground: 330 10% 90%;
+  --popover-border: 330 20% 20%;
+
+  --primary: 335 70% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 330 20% 20%;
+  --secondary-foreground: 330 10% 90%;
+
+  --muted: 330 20% 18%;
+  --muted-foreground: 330 10% 60%;
+
+  --accent: 330 20% 24%;
+  --accent-foreground: 335 70% 60%;
+
+  --destructive: 0 60% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 330 20% 20%;
+  --input: 330 20% 20%;
+  --ring: 335 70% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+.status-libre { @apply bg-teal-100 text-teal-800 border-teal-200; }
+.status-agendado { @apply bg-blue-100 text-blue-800 border-blue-200; }
+.status-confirmado { @apply bg-purple-100 text-purple-800 border-purple-200; }
+.status-asistio { @apply bg-gray-100 text-gray-800 border-gray-200; }
+.status-cancelo { @apply bg-red-100 text-red-800 border-red-200; }
+.status-no_asistio { @apply bg-red-50 text-red-700 border-red-100; }
