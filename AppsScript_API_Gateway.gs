@@ -1,9 +1,12 @@
 /**
  * DepiControl API Gateway for Netlify
  *
- * Pegá este archivo en tu proyecto de Apps Script junto al Code.gs actual.
- * Permite que Netlify llame acciones mediante POST:
- * { "action": "getInitialData", "args": [] }
+ * Agregar este archivo al mismo proyecto Apps Script donde ya está Code.gs.
+ * No reemplaza Code.gs.
+ *
+ * Importante:
+ * - Code.gs puede conservar su doGet() para la versión vieja de Apps Script.
+ * - Este archivo solo agrega doPost() para que Netlify pueda llamar por API.
  */
 
 function doPost(e) {
@@ -40,28 +43,6 @@ function doPost(e) {
       stack: err && err.stack ? err.stack : ''
     });
   }
-}
-
-function doGet(e) {
-  const action = e && e.parameter && e.parameter.action ? e.parameter.action : 'health';
-
-  if (action === 'health') {
-    return apiJson_({
-      ok: true,
-      app: 'DepiControl API',
-      time: new Date().toISOString()
-    });
-  }
-
-  if (action === 'getInitialData') {
-    try {
-      return apiJson_({ ok: true, result: getInitialData() });
-    } catch (err) {
-      return apiJson_({ ok: false, error: err.message || String(err) });
-    }
-  }
-
-  return apiJson_({ ok: false, error: 'Usar POST para acciones. GET solo soporta health y getInitialData.' });
 }
 
 function apiJson_(obj) {

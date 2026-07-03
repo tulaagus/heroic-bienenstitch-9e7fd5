@@ -83,3 +83,51 @@ Esta versión usa IDs numéricos internos para que la interfaz de Replit siga fu
 - `ID_Jornada`
 - `ID_Turno`
 - `ID_Clienta`
+
+
+## V2 lógica completa
+
+Esta versión retoma la lógica definida en el `Index.html` original de Apps Script, pero mantiene la interfaz ReplitUI:
+
+- Jornadas:
+  - crear jornada con observaciones;
+  - cambiar fecha;
+  - modo `solo_fecha`;
+  - modo `marcar_reagendar`;
+  - cancelar jornada.
+
+- Agenda:
+  - filtrar por estados principales;
+  - agendar clienta existente;
+  - crear clienta desde el modal de agendar;
+  - cargar zonas del turno;
+  - cargar observaciones;
+  - enviar WhatsApp con mensaje completo;
+  - marcar recordatorio enviado;
+  - confirmar;
+  - asistir;
+  - cancelar;
+  - reagendar;
+  - liberar turno;
+  - marcar "No puede este mes".
+
+- Próxima sesión:
+  - al marcar asistió se abre el flujo para elegir próxima sesión;
+  - usa `getOpcionesProximaSesion` de Apps Script;
+  - respeta la lógica de mes siguiente y mes posterior.
+
+- Clientas:
+  - crear con nombre completo, nombre de mensaje, teléfono, zonas, estado y observaciones;
+  - editar clienta;
+  - ver historial;
+  - WhatsApp directo.
+
+- Reagendar:
+  - WhatsApp;
+  - elegir nuevo turno;
+  - pasar al siguiente mes.
+
+- Rendimiento:
+  - cache local por 45 segundos;
+  - evita llamadas duplicadas a Google Sheets;
+  - no recarga toda la base después de cada acción simple.
